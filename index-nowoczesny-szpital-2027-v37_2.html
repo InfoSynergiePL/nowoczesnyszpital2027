@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOWOCZESNY SZPITAL 2027 – Interoperacyjny + Cyberbezpieczny | Konferencja OSSP</title>
+    <meta name="description" content="Konferencja Nowoczesny Szpital 2027 (25 stycznia 2027, Warszawa, Q22 Deloitte). Cyberodporność systemów informatycznych, interoperacyjność danych i suwerenność oprogramowania medycznego.">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+
+        .section-bg-motifs {
+            position: relative;
+        }
+        .section-bg-motifs > * {
+            position: relative;
+            z-index: 1;
+        }
+        .bg-motif-layer {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            user-select: none;
+            z-index: 0;
+        }
+
+        /* --- Animacje --- */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+
+        @keyframes pulseSlow {
+            0%, 100% { opacity: 0.35; }
+            50% { opacity: 0.65; }
+        }
+        .cyber-grid-overlay {
+            background-image:
+                radial-gradient(circle at 20% 30%, rgba(14, 165, 233, 0.22) 0%, transparent 45%),
+                radial-gradient(circle at 80% 60%, rgba(6, 182, 212, 0.18) 0%, transparent 50%),
+                linear-gradient(rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+        }
+
+        /* --- Tło Hero z obsługą lokalnej grafiki hero-cyber-2027.jpg oraz fallbackiem --- */
+        .hero-bg {
+            position: relative;
+            background-color: #070e1c;
+            background-image:
+                linear-gradient(105deg, rgba(7, 14, 28, 0.92) 0%, rgba(15, 23, 42, 0.84) 55%, rgba(8, 47, 73, 0.78) 100%),
+                url('hero-cyber-2027.jpg'),
+                url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=2000');
+            background-size: cover;
+            background-position: center;
+            background-attachment: scroll;
+        }
+        @media (min-width: 1024px) {
+            .hero-bg { background-attachment: fixed; }
+        }
+
+        .hero-bg::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 110px;
+            background: linear-gradient(to top, #ffffff, transparent);
+            pointer-events: none;
+        }
+
+        /* --- Style Kart i Efekty --- */
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 32px -12px rgba(14, 165, 233, 0.15);
+        }
+
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .nav-logo {
+            max-height: 56px;
+            width: auto;
+            object-fit: contain;
+        }
+        .nav-logo-25 {
+            max-height: 62px;
+            width: auto;
+            object-fit: contain;
+            mix-blend-mode: multiply;
+        }
+
+        .plus-icon {
+            font-size: 1.25em;
+            line-height: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            vertical-align: middle;
+            transform: translateY(-0.18em);
+            padding: 0 0.24em;
+        }
+
+        /* --- Grid Logotypów --- */
+        .logo-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .logo-grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            max-width: 1080px;
+            margin: 0 auto;
+        }
+        @media (max-width: 900px) {
+            .logo-grid-4 { grid-template-columns: repeat(2, 1fr); max-width: 600px; }
+        }
+        @media (max-width: 768px) {
+            .logo-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 480px) {
+            .logo-grid, .logo-grid-4 { grid-template-columns: 1fr; }
+        }
+
+        .logo-item {
+            width: 100%;
+            height: 110px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 1rem;
+            overflow: hidden;
+            filter: grayscale(1);
+            transition: .3s;
+        }
+        .logo-item img.logo-scale-tmobile {
+            height: 78px;
+            max-height: none;
+            transform: scale(1.75);
+        }
+        .logo-item img.logo-scale-pz {
+            height: 78px;
+            max-height: none;
+            transform: scale(1.35);
+        }
+        .logo-item:hover {
+            filter: none;
+            border-color: #7dd3fc;
+            box-shadow: 0 10px 20px -8px rgba(2, 132, 199, .15);
+        }
+        .logo-item img {
+            height: 68px;
+            width: auto;
+            max-width: 100%;
+            object-fit: contain;
+        }
+
+        /* Ukrycie domyślnego znacznika summary w WebKit */
+        summary::-webkit-details-marker {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-white text-slate-900 antialiased">
+
+    <!-- NAWIGACJA -->
+    <nav class="fixed w-full z-50 bg-white/95 backdrop-blur-md border-b border-slate-100 py-3 shadow-sm">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <div class="flex items-center space-x-6 sm:space-x-8">
+                <a href="#" class="flex items-center border-r border-slate-200 pr-6 sm:pr-8 h-12">
+                    <img src="logo OSSP blue.png" alt="Logo OSSP" class="nav-logo" onerror="this.src='https://placehold.co/150x56/0284c7/ffffff?text=OSSP'">
+                </a>
+                <div class="flex items-center h-12">
+                    <img src="logo UEHP.png" alt="Logo UEHP" class="nav-logo" onerror="this.src='https://placehold.co/150x56/1e3a8a/ffffff?text=UEHP'">
+                </div>
+            </div>
+
+            <button id="menuBtn" aria-label="Otwórz menu" class="lg:hidden text-2xl text-slate-700">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <div class="hidden lg:flex space-x-8 text-sm font-bold text-slate-600 items-center">
+                <a href="#tematyka" class="hover:text-sky-600 transition">Filary 2027</a>
+                <a href="#program" class="hover:text-sky-600 transition">Agenda</a>
+                <a href="#partnerzy" class="hover:text-sky-600 transition">Partnerzy</a>
+                <a href="https://ossp.pl/podsumowanie-konferencji-nowoczesny-szpital-2026/" target="_blank" rel="noopener" class="hover:text-sky-600 transition flex items-center gap-1.5">
+                    <i class="fas fa-camera-retro text-sky-500 text-xs"></i> Edycja 2026
+                    <i class="fas fa-arrow-up-right-from-square text-[10px] opacity-60"></i>
+                </a>
+                <a href="#rejestracja" class="bg-sky-600 text-white px-6 py-3 rounded-xl hover:bg-sky-700 transition shadow-lg shadow-sky-200">Rejestracja</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MENU MOBILNE -->
+    <div id="mobileMenu" class="hidden fixed top-[72px] left-0 right-0 z-40 bg-white border-b shadow-lg lg:hidden">
+        <div class="flex flex-col px-6 py-5 gap-4 font-bold text-slate-700">
+            <a href="#tematyka">Filary 2027</a>
+            <a href="#program">Agenda</a>
+            <a href="#partnerzy">Partnerzy</a>
+            <a href="https://ossp.pl/podsumowanie-konferencji-nowoczesny-szpital-2026/" target="_blank" rel="noopener" class="flex items-center gap-2"><i class="fas fa-camera-retro text-sky-600 text-sm"></i> Relacja z edycji 2026 <i class="fas fa-arrow-up-right-from-square text-xs opacity-60"></i></a>
+            <a href="#rejestracja" class="bg-sky-600 text-white px-6 py-3 rounded-xl text-center">Rejestracja</a>
+        </div>
+    </div>
+
+    <!-- HERO SECTION -->
+    <section class="relative min-h-[92vh] flex items-center pt-24 pb-20 hero-bg text-white overflow-hidden">
+        <div class="absolute inset-0 cyber-grid-overlay pointer-events-none"></div>
+        <div class="absolute inset-0 pointer-events-none overflow-hidden select-none" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
+                <defs>
+                    <filter id="medGlow" x="-30%" y="-30%" width="160%" height="160%">
+                        <feGaussianBlur stdDeviation="4" result="blur"/>
+                        <feMerge>
+                            <feMergeNode in="blur"/>
+                            <feMergeNode in="SourceGraphic"/>
+                        </feMerge>
+                    </filter>
+                    <linearGradient id="medRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.75"/>
+                        <stop offset="50%" stop-color="#22d3ee" stop-opacity="0.45"/>
+                        <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0.7"/>
+                    </linearGradient>
+                    <linearGradient id="pulseTraceGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.08"/>
+                        <stop offset="18%" stop-color="#67e8f9" stop-opacity="0.55"/>
+                        <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.75"/>
+                        <stop offset="82%" stop-color="#67e8f9" stop-opacity="0.55"/>
+                        <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.08"/>
+                    </linearGradient>
+                </defs>
+
+                <!-- Wielowarstwowy sygnał biomedyczny / telemetryczny na dole (bez prymitywnej linii) -->
+                <g opacity="0.55">
+                    <!-- Zarys fali telemetrycznej z mikrosiatką -->
+                    <path d="M 0 715 L 180 715 C 215 715, 228 692, 248 692 C 268 692, 276 715, 296 715 L 318 715 L 336 678 L 358 758 L 382 618 L 406 742 L 426 696 C 446 670, 474 670, 502 715 L 1098 715 C 1126 670, 1154 670, 1174 696 L 1194 742 L 1218 618 L 1242 758 L 1264 678 L 1282 715 L 1304 715 C 1324 715, 1332 692, 1352 692 C 1372 692, 1385 715, 1420 715 L 1600 715"
+                          fill="none" stroke="url(#pulseTraceGrad)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#medGlow)"/>
+                    <!-- Druga, delikatna warstwa fali przesunięta o 14 px (efekt wielokanałowego monitoringu) -->
+                    <path d="M 0 729 L 190 729 C 225 729, 238 710, 258 710 C 278 710, 286 729, 306 729 L 328 729 L 346 698 L 368 766 L 392 648 L 416 752 L 436 714 C 456 694, 484 694, 512 729 L 1088 729 C 1116 694, 1144 694, 1164 714 L 1184 752 L 1208 648 L 1232 766 L 1254 698 L 1272 729 L 1294 729 C 1314 729, 1322 710, 1342 710 C 1362 710, 1375 729, 1410 729 L 1600 729"
+                          fill="none" stroke="#38bdf8" stroke-opacity="0.22" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+                    <!-- Węzły telemetryczne wzdłuż pasma -->
+                    <g fill="#67e8f9" fill-opacity="0.65">
+                        <circle cx="382" cy="618" r="3.2"/>
+                        <circle cx="1218" cy="618" r="3.2"/>
+                        <circle cx="248" cy="692" r="2.5"/>
+                        <circle cx="1352" cy="692" r="2.5"/>
+                    </g>
+                </g>
+
+                <!-- LEWA STRONA: Procesy szpitalne, diagnostyka i wymiana danych (HIS / EDM / FHIR) -->
+                <g transform="translate(155, 390)" opacity="0.62">
+                    <!-- Podkład pod moduł dla wyraźnego kontrastu -->
+                    <circle cx="0" cy="0" r="106" fill="#07192f" fill-opacity="0.58"/>
+                    <circle cx="0" cy="0" r="106" fill="none" stroke="url(#medRingGrad)" stroke-width="1.6" stroke-dasharray="6 6"/>
+                    <circle cx="0" cy="0" r="76" fill="#092342" fill-opacity="0.72" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.4"/>
+
+                    <!-- Wyraźny krzyż medyczny w centrum -->
+                    <path d="M -11 -36 H 11 V -11 H 36 V 11 H 11 V 36 H -11 V 11 H -36 V -11 H -11 Z"
+                          fill="#0ea5e9" fill-opacity="0.24" stroke="#7dd3fc" stroke-width="2" stroke-linejoin="round"/>
+
+                    <!-- Satelitarne ikony procesów medycznych na orbicie -->
+                    <!-- Góra: diagnostyka / przekrój obrazowania -->
+                    <g transform="translate(0, -106)">
+                        <circle cx="0" cy="0" r="20" fill="#071b33" stroke="#67e8f9" stroke-width="1.6"/>
+                        <circle cx="0" cy="0" r="9" fill="none" stroke="#bae6fd" stroke-width="1.5"/>
+                        <circle cx="0" cy="0" r="3" fill="#67e8f9"/>
+                    </g>
+                    <!-- Prawa: wymiana danych / węzły interoperacyjności -->
+                    <g transform="translate(106, 0)">
+                        <circle cx="0" cy="0" r="20" fill="#071b33" stroke="#38bdf8" stroke-width="1.6"/>
+                        <circle cx="-5" cy="0" r="3.2" fill="#bae6fd"/>
+                        <circle cx="5" cy="-5" r="3.2" fill="#67e8f9"/>
+                        <circle cx="5" cy="5" r="3.2" fill="#67e8f9"/>
+                        <path d="M -3 -1 L 3 -4 M -3 1 L 3 4" stroke="#bae6fd" stroke-width="1.4"/>
+                    </g>
+                    <!-- Dół: ciągłość opieki / puls kliniczny -->
+                    <g transform="translate(0, 106)">
+                        <circle cx="0" cy="0" r="20" fill="#071b33" stroke="#67e8f9" stroke-width="1.6"/>
+                        <path d="M -10 1 H -4 L -1 -7 L 3 8 L 6 1 H 10" fill="none" stroke="#bae6fd" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                    </g>
+                    <!-- Lewo: dokumentacja / karta medyczna -->
+                    <g transform="translate(-106, 0)">
+                        <circle cx="0" cy="0" r="20" fill="#071b33" stroke="#38bdf8" stroke-width="1.6"/>
+                        <rect x="-7" y="-9" width="14" height="18" rx="2.5" fill="none" stroke="#bae6fd" stroke-width="1.5"/>
+                        <path d="M -3.5 -3.5 H 3.5 M -3.5 0.5 H 3.5 M -3.5 4.5 H 1.5" stroke="#67e8f9" stroke-width="1.4" stroke-linecap="round"/>
+                    </g>
+                </g>
+
+                <!-- PRAWA STRONA: Cyberodporność infrastruktury i ciągłość działania szpitala -->
+                <g transform="translate(1445, 390)" opacity="0.62">
+                    <!-- Podkład pod moduł dla wyraźnego kontrastu -->
+                    <circle cx="0" cy="0" r="106" fill="#07192f" fill-opacity="0.58"/>
+                    <circle cx="0" cy="0" r="106" fill="none" stroke="url(#medRingGrad)" stroke-width="1.6" stroke-dasharray="6 6"/>
+                    <circle cx="0" cy="0" r="76" fill="#092342" fill-opacity="0.72" stroke="#22d3ee" stroke-opacity="0.45" stroke-width="1.4"/>
+
+                    <!-- Wyraźna tarcza bezpieczeństwa z krzyżem medycznym -->
+                    <path d="M 0 -44 L 36 -29 V 4 C 36 27 19 42 0 50 C -19 42 -36 27 -36 4 V -29 Z"
+                          fill="#06b6d4" fill-opacity="0.22" stroke="#67e8f9" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M -5 -16 H 5 V -5 H 16 V 5 H 5 V 16 H -5 V 5 H -16 V -5 H -5 Z"
+                          fill="#e0f2fe" fill-opacity="0.25" stroke="#e0f2fe" stroke-width="1.6" stroke-linejoin="round"/>
+
+                    <!-- Satelitarne ikony bezpieczeństwa i procesów -->
+                    <!-- Góra: weryfikacja / klucze -->
+                    <g transform="translate(0, -106)">
+                        <circle cx="0" cy="0" r="20" fill="#071b33" stroke="#67e8f9" stroke-width="1.6"/>
+                        <rect x="-6.5" y="-2" width="13" height="9.5" rx="2" fill="none" stroke="#bae6fd" stroke-width="1.5"/>
+                        <path d="M -3.5 -2 V -5.5 A 3.5 3.5 0 0 1 3.5 -5.5 V -2" fill="none" stroke="#bae6fd" stroke-width="1.5"/>
+                    </g>
+                    <!-- Prawa: monitoring / ciągłość usług -->
+                    <g transform="translate(106, 0)">
+                        <circle cx="0" cy="0" r="20" fill="#071b33" stroke="#38bdf8" stroke-width="1.6"/>
+                        <path d="M -8 4 C -8 -3, -2 -7, 4 -5" fill="none" stroke="#bae6fd" stroke-width="1.6" stroke-linecap="round"/>
+                        <path d="M -4 7 C -4 2, 1 -1, 6 1" fill="none" stroke="#67e8f9" stroke-width="1.6" stroke-linecap="round"/>
+                        <circle cx="3" cy="7" r="2.2" fill="#bae6fd"/>
+                    </g>
+                    <!-- Dół: odporność / pełny obwód -->
+                    <g transform="translate(0, 106)">
+                        <circle cx="0" cy="0" r="20" fill="#071b33" stroke="#67e8f9" stroke-width="1.6"/>
+                        <path d="M -6.5 0.5 L -2 5 L 7 -4.5" fill="none" stroke="#bae6fd" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                    </g>
+                    <!-- Lewo: węzeł szpitalny / połączenie -->
+                    <g transform="translate(-106, 0)">
+                        <circle cx="0" cy="0" r="20" fill="#071b33" stroke="#38bdf8" stroke-width="1.6"/>
+                        <path d="M -4 -8 H 4 V -4 H 8 V 4 H 4 V 8 H -4 V 4 H -8 V -4 H -4 Z" fill="none" stroke="#bae6fd" stroke-width="1.4" stroke-linejoin="round"/>
+                    </g>
+                </g>
+            </svg>
+        </div>
+
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="max-w-5xl mx-auto text-center">
+                <div class="inline-flex flex-wrap items-center justify-center gap-3 bg-white/10 backdrop-blur-md border border-sky-400/30 px-5 py-2.5 rounded-full text-white text-xs sm:text-sm font-semibold mb-10">
+                    <span class="flex h-2.5 w-2.5 rounded-full bg-sky-400 animate-pulse"></span>
+                    <span>25 stycznia 2027 (poniedziałek) &nbsp;|&nbsp; Warszawa &nbsp;|&nbsp; Q22 (Deloitte), al. Jana Pawła II 22</span>
+                </div>
+
+                <h1 class="text-3xl sm:text-5xl md:text-6xl lg:text-[4.15rem] font-extrabold leading-[1.1] mb-6 tracking-tight text-white">
+                    NOWOCZESNY SZPITAL 2027
+                </h1>
+                <h2 class="text-lg sm:text-2xl md:text-4xl font-bold text-sky-400 mb-10 tracking-wide uppercase">
+                    INTEROPERACYJNY<span class="plus-icon text-white">+</span>CYBERBEZPIECZNY
+                </h2>
+
+                <div class="text-slate-200 text-lg sm:text-xl md:text-2xl mb-10 max-w-3xl mx-auto leading-relaxed font-light space-y-2">
+                    <p>Strategiczne forum cyfrowej transformacji i bezpieczeństwa placówek medycznych organizowane przez <strong class="font-semibold text-white">OSSP</strong><br>we współpracy z <strong class="font-semibold text-white">Deloitte</strong>.</p>
+                    <p class="text-slate-300 text-base sm:text-lg">Poznaj modele referencyjne, projekty pilotażowe, architekturę odporności infrastruktury oraz kierunki budowy suwerennego oprogramowania medycznego.</p>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-4 sm:gap-5 justify-center">
+                    <a href="#rejestracja" class="bg-sky-600 text-white px-9 py-4 sm:py-5 rounded-2xl font-bold text-lg sm:text-xl hover:bg-sky-500 transition shadow-2xl shadow-sky-900/60 text-center">
+                        Weź udział w wydarzeniu
+                    </a>
+                    <a href="#program" class="glass-effect text-white px-9 py-4 sm:py-5 rounded-2xl font-bold text-lg sm:text-xl hover:bg-white/20 transition text-center border border-white/30">
+                        Zobacz agendę
+                    </a>
+                </div>
+
+                <!-- Szybkie informacje organizacyjne -->
+                <div class="mt-12 pt-8 border-t border-white/15 max-w-3xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-6 text-left">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-11 h-11 rounded-xl bg-sky-500/20 border border-sky-400/30 flex items-center justify-center text-cyan-300 shrink-0">
+                            <i class="fas fa-building-shield text-lg"></i>
+                        </div>
+                        <div>
+                            <div class="text-xs uppercase tracking-wider text-slate-400">Organizator</div>
+                            <div class="text-sm font-bold text-white">OSSP</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-11 h-11 rounded-xl bg-sky-500/20 border border-sky-400/30 flex items-center justify-center text-cyan-300 shrink-0">
+                            <i class="fas fa-handshake text-lg"></i>
+                        </div>
+                        <div>
+                            <div class="text-xs uppercase tracking-wider text-slate-400">Gospodarz</div>
+                            <div class="text-sm font-bold text-white">Deloitte Polska</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-11 h-11 rounded-xl bg-sky-500/20 border border-sky-400/30 flex items-center justify-center text-cyan-300 shrink-0">
+                            <i class="fas fa-clock text-lg"></i>
+                        </div>
+                        <div>
+                            <div class="text-xs uppercase tracking-wider text-slate-400">Start rejestracji</div>
+                            <div class="text-sm font-bold text-white">11:00 (Otwarcie 11:30)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEKCJA JUBILEUSZOWA: 25 LAT OSSP -->
+    <section class="pt-12 pb-4 bg-white relative z-20 section-bg-motifs">
+        <div class="bg-motif-layer" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 320" preserveAspectRatio="xMidYMid slice" class="w-full h-full opacity-55">
+                <g fill="none" stroke="#0284c7" stroke-opacity="0.11" stroke-width="1.2">
+                    <circle cx="140" cy="145" r="88" stroke-dasharray="4 6"/>
+                    <circle cx="140" cy="145" r="54"/>
+                    <circle cx="1460" cy="155" r="96" stroke-dasharray="5 6"/>
+                    <circle cx="1460" cy="155" r="60"/>
+                    <path d="M 228 145 H 520 M 1080 155 H 1364" stroke-dasharray="3 5"/>
+                </g>
+                <g fill="#0284c7" fill-opacity="0.09">
+                    <path d="M 134 123 H 146 V 139 H 162 V 151 H 146 V 167 H 134 V 151 H 118 V 139 H 134 Z"/>
+                    <path d="M 1460 120 L 1486 131 V 154 C 1486 171 1474 183 1460 189 C 1446 183 1434 171 1434 154 V 131 Z" fill="none" stroke="#0284c7" stroke-opacity="0.14" stroke-width="1.5"/>
+                </g>
+            </svg>
+        </div>
+        <div class="container mx-auto px-6">
+            <div class="max-w-5xl mx-auto bg-gradient-to-r from-slate-50 via-white to-sky-50/60 rounded-3xl border border-sky-100 shadow-lg shadow-sky-900/5 p-6 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-8">
+                <div class="bg-white px-6 py-4 rounded-2xl border border-slate-100 shadow-sm shrink-0 flex items-center justify-center">
+                    <img
+                        src="Logo OSSP 25LAT.png"
+                        alt="25 lat Ogólnopolskiego Stowarzyszenia Szpitali Prywatnych – Nawigujemy w przyszłość"
+                        class="h-20 sm:h-24 w-auto object-contain"
+                        onerror="if(!this.dataset.alt){this.dataset.alt='1';this.src='Logo OSSP 25LAT.png';}else{this.onerror=null;this.src='data:image/jpeg;base64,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';}"
+                    >
+                </div>
+                <div class="text-center md:text-left space-y-2 max-w-xl">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-sky-100/80 text-sky-800 text-xs font-bold uppercase tracking-wider">
+                        <i class="fas fa-compass text-sky-600"></i> Jubileusz 25-lecia OSSP
+                    </div>
+                    <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 leading-snug">
+                        Ćwierć wieku budowania standardów nowoczesnego szpitalnictwa
+                    </h3>
+                    <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                        Konferencja <strong>Nowoczesny Szpital 2027</strong> odbywa się w roku jubileuszu 25-lecia Ogólnopolskiego Stowarzyszenia Szpitali Prywatnych. Zgodnie z hasłem <em>„Nawigujemy w przyszłość”</em> wyznaczamy bezpieczne kierunki cyfrowej transformacji polskiej ochrony zdrowia.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEKCJA TEMATYCZNA: CYBERODPORNOŚĆ I INTEROPERACYJNOŚĆ + UPROSZCZONA GRAFIKA -->
+    <section id="tematyka" class="py-24 bg-white relative overflow-hidden">
+        <div class="container mx-auto px-6">
+            <div class="grid lg:grid-cols-12 gap-12 items-stretch mb-16">
+                <!-- Kolumna lewa: Pełny opis merytoryczny przeniesiony na stronę -->
+                <div class="lg:col-span-6 space-y-5">
+                    <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-50 border border-sky-200 text-sky-700 text-xs font-bold uppercase tracking-wider">
+                        <i class="fas fa-shield-halved"></i> Temat przewodni edycji 2027
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 leading-tight">
+                        Bezpieczeństwo cyfrowe i otwarte standardy w dobie EHDS/EPDZ
+                    </h2>
+                    <p class="text-slate-600 text-lg leading-relaxed">
+                        Wdrożenie <strong>Europejskiej Przestrzeni Danych dotyczących Zdrowia (EHDS/EPDZ)</strong> oraz rosnąca presja cyberzagrożeń wymagają nowego podejścia do architektury IT szpitali. Tegoroczna edycja konferencji <strong>Nowoczesny Szpital 2027</strong> łączy kluczowe wyzwania: <strong>interoperacyjność i suwerenność</strong> oraz <strong>cyberodporność systemów informatycznych w ochronie zdrowia</strong>.
+                    </p>
+                    <p class="text-slate-600 leading-relaxed">
+                        Punktem odniesienia dla debaty o likwidacji barier integracyjnych i zjawiska <em>vendor lock-in</em> są prace nad projektem
+                        <a href="https://ossp.pl/otwarte-standardy-komunikacji-cez-pod-lupa-ossp/" target="_blank" rel="noopener" class="font-semibold text-sky-600 hover:text-sky-700 underline decoration-sky-300 underline-offset-4 transition">„Otwartych standardów komunikacji między systemami teleinformatycznymi”</a>
+                        prowadzonym przez Centrum e-Zdrowia i analizowanym przez ekspertów OSSP.
+                    </p>
+                    <div class="p-5 rounded-2xl bg-amber-50/60 border border-amber-200/80 text-slate-700 text-sm sm:text-base leading-relaxed">
+                        <div class="flex items-center gap-2 text-amber-800 font-bold text-xs uppercase tracking-wider mb-1.5">
+                            <i class="fas fa-flask"></i> Piaskownica regulacyjna i system referencyjny
+                        </div>
+                        Podejmowane wspólnie z Deloitte <strong>działania pilotażowe w zakresie otwartego oprogramowania</strong> stanowią swego rodzaju <strong>piaskownicę regulacyjną</strong> dla wdrożenia EHDS/EPDZ oraz otwartych standardów komunikacji. Konieczność powstania otwartego systemu referencyjnego postulowaliśmy już w
+                        <a href="https://ossp.pl/manifest-interoperacyjnosci/" target="_blank" rel="noopener" class="font-bold text-sky-700 hover:text-sky-800 underline decoration-sky-400 underline-offset-4 transition">Manifeście Interoperacyjności Systemów Informatycznych w Ochronie Zdrowia</a>.
+                    </div>
+                </div>
+
+                <!-- Kolumna prawa: Schemat wyrównany do góry akapitu po lewej + podpis + kafelki dociągnięte do dołu lewej kolumny -->
+                <div class="lg:col-span-6 lg:mt-[126px] flex flex-col justify-between gap-6">
+                    <div class="space-y-4">
+                        <div class="rounded-3xl overflow-hidden shadow-2xl border border-slate-200 bg-slate-950">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" class="w-full h-full">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050c1a"/>
+      <stop offset="55%" stop-color="#0a1931"/>
+      <stop offset="100%" stop-color="#07243e"/>
+    </linearGradient>
+    <radialGradient id="hubGlow" cx="50%" cy="54%" r="48%">
+      <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#0284c7" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#050c1a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="topGlow" cx="50%" cy="16%" r="30%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#fbbf24" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="coreStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7dd3fc"/>
+      <stop offset="50%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+    <linearGradient id="cardBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0f2849" stop-opacity="0.94"/>
+      <stop offset="100%" stop-color="#091a32" stop-opacity="0.94"/>
+    </linearGradient>
+    <linearGradient id="sandboxBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1c2a3a" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#0e223d" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="lineCyan" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0.9"/>
+    </linearGradient>
+    <linearGradient id="lineGold" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.85"/>
+    </linearGradient>
+    <filter id="glow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <polygon id="euStar" points="0,-6.6 1.9,-2.2 6.6,-2.0 3.0,1.1 4.2,5.6 0,3.2 -4.2,5.6 -3.0,1.1 -6.6,-2.0 -1.9,-2.2" fill="#fbbf24"/>
+  </defs>
+
+  <!-- Tło -->
+  <rect width="800" height="500" fill="url(#bgGrad)"/>
+  <rect width="800" height="500" fill="url(#hubGlow)"/>
+  <rect width="800" height="500" fill="url(#topGlow)"/>
+
+  <!-- Subtelna siatka kropek -->
+  <g fill="#38bdf8" fill-opacity="0.10">
+    <circle cx="80" cy="60" r="1.3"/><circle cx="160" cy="60" r="1.3"/><circle cx="640" cy="60" r="1.3"/><circle cx="720" cy="60" r="1.3"/>
+    <circle cx="80" cy="250" r="1.3"/><circle cx="720" cy="250" r="1.3"/>
+    <circle cx="80" cy="440" r="1.3"/><circle cx="160" cy="440" r="1.3"/><circle cx="640" cy="440" r="1.3"/><circle cx="720" cy="440" r="1.3"/>
+  </g>
+
+  <!-- Szyny połączeniowe do centrum (400, 282) -->
+  <g fill="none" stroke-width="2.2" stroke-linecap="round">
+    <!-- Góra (Piaskownica) -> Centrum -->
+    <line x1="400" y1="108" x2="400" y2="206" stroke="url(#lineGold)" stroke-width="2.5"/>
+    <!-- Lewa góra -> Centrum -->
+    <path d="M 240 166 C 288 166, 302 232, 332 252" stroke="url(#lineCyan)"/>
+    <!-- Prawa góra -> Centrum -->
+    <path d="M 560 166 C 512 166, 498 232, 468 252" stroke="url(#lineCyan)"/>
+    <!-- Lewy dół -> Centrum -->
+    <path d="M 240 398 C 288 398, 302 332, 332 312" stroke="url(#lineCyan)"/>
+    <!-- Prawy dół -> Centrum -->
+    <path d="M 560 398 C 512 398, 498 332, 468 312" stroke="url(#lineCyan)"/>
+  </g>
+
+  <!-- Świetlne impulsy na szynach -->
+  <g filter="url(#glow)">
+    <circle cx="400" cy="148" r="3.8" fill="#fbbf24"/>
+    <circle cx="290" cy="202" r="3.4" fill="#7dd3fc"/>
+    <circle cx="510" cy="202" r="3.4" fill="#7dd3fc"/>
+    <circle cx="290" cy="362" r="3.4" fill="#7dd3fc"/>
+    <circle cx="510" cy="362" r="3.4" fill="#7dd3fc"/>
+  </g>
+
+  <!-- Orbity wokół centrum (400, 282) -->
+  <circle cx="400" cy="282" r="142" fill="none" stroke="#38bdf8" stroke-opacity="0.14" stroke-width="1.2" stroke-dasharray="5 7"/>
+  <circle cx="400" cy="282" r="112" fill="none" stroke="#38bdf8" stroke-opacity="0.25" stroke-width="1.3"/>
+
+  <!-- 12 złotych gwiazd UE na orbicie r=112 wokół (400, 282) -->
+  <g>
+    <use href="#euStar" transform="translate(400, 170)"/>
+    <use href="#euStar" transform="translate(456, 185)"/>
+    <use href="#euStar" transform="translate(497, 226)"/>
+    <use href="#euStar" transform="translate(512, 282)"/>
+    <use href="#euStar" transform="translate(497, 338)"/>
+    <use href="#euStar" transform="translate(456, 379)"/>
+    <use href="#euStar" transform="translate(400, 394)"/>
+    <use href="#euStar" transform="translate(344, 379)"/>
+    <use href="#euStar" transform="translate(303, 338)"/>
+    <use href="#euStar" transform="translate(288, 282)"/>
+    <use href="#euStar" transform="translate(303, 226)"/>
+    <use href="#euStar" transform="translate(344, 185)"/>
+  </g>
+
+  <!-- Centralny węzeł: EHDS / EPDZ -->
+  <circle cx="400" cy="282" r="76" fill="#081d38" stroke="url(#coreStroke)" stroke-width="2.5" filter="url(#glow)"/>
+  <circle cx="400" cy="282" r="66" fill="none" stroke="#7dd3fc" stroke-opacity="0.22" stroke-width="1"/>
+
+  <g transform="translate(400, 263)">
+    <path d="M 0,-28 L 22,-19 L 22,-2 C 22,13 12,23 0,28 C -12,23 -22,13 -22,-2 L -22,-19 Z"
+          fill="#0ea5e9" fill-opacity="0.20" stroke="#7dd3fc" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M -9,-4 H -3 V -10 H 3 V -4 H 9 V 2 H 3 V 8 H -3 V 2 H -9 Z" fill="#e0f2fe"/>
+  </g>
+  <text x="400" y="320" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-weight="800" font-size="14" letter-spacing="1.6">EHDS / EPDZ</text>
+
+  <!-- Węzeł górny (wyróżniony złotym akcentem): PIASKOWNICA REGULACYJNA -->
+  <g transform="translate(262, 48)">
+    <rect width="276" height="60" rx="16" fill="url(#sandboxBg)" stroke="#fbbf24" stroke-opacity="0.75" stroke-width="1.6"/>
+    <rect x="14" y="13" width="34" height="34" rx="10" fill="#fbbf24" fill-opacity="0.16"/>
+    <!-- Ikona sześcianu / sandboxa -->
+    <path d="M31 20 L40 25 V35 L31 40 L22 35 V25 Z M22 25 L31 30 L40 25 M31 30 V40" fill="none" stroke="#fcd34d" stroke-width="1.6" stroke-linejoin="round"/>
+    <text x="60" y="35" fill="#fef3c7" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-weight="800" font-size="12.5" letter-spacing="0.6">PIASKOWNICA REGULACYJNA</text>
+    <circle cx="138" cy="60" r="4.5" fill="#fbbf24"/>
+  </g>
+
+  <!-- 4 czyste, minimalistyczne węzły boczne (tylko ikona + krótka etykieta) -->
+  <!-- Lewa Góra: HIS / EDM -->
+  <g transform="translate(52, 138)">
+    <rect width="188" height="56" rx="15" fill="url(#cardBg)" stroke="#38bdf8" stroke-opacity="0.50" stroke-width="1.4"/>
+    <rect x="13" y="12" width="32" height="32" rx="9" fill="#0ea5e9" fill-opacity="0.18"/>
+    <path d="M24 22 H34 V34 H24 Z M26 19 H32 V22 H26 Z M28 26 H30 V30 H28 Z" fill="none" stroke="#7dd3fc" stroke-width="1.6"/>
+    <text x="56" y="33" fill="#f8fafc" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-weight="700" font-size="12.5" letter-spacing="0.5">HIS / EDM</text>
+    <circle cx="188" cy="28" r="4" fill="#38bdf8"/>
+  </g>
+
+  <!-- Prawa Góra: OTWARTE API / FHIR -->
+  <g transform="translate(560, 138)">
+    <rect width="188" height="56" rx="15" fill="url(#cardBg)" stroke="#38bdf8" stroke-opacity="0.50" stroke-width="1.4"/>
+    <rect x="13" y="12" width="32" height="32" rx="9" fill="#0ea5e9" fill-opacity="0.18"/>
+    <circle cx="24" cy="28" r="2.6" fill="#7dd3fc"/>
+    <circle cx="33" cy="22" r="2.6" fill="#7dd3fc"/>
+    <circle cx="33" cy="34" r="2.6" fill="#7dd3fc"/>
+    <path d="M26 27 L31 23 M26 29 L31 33" stroke="#7dd3fc" stroke-width="1.5"/>
+    <text x="54" y="33" fill="#f8fafc" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-weight="700" font-size="12" letter-spacing="0.4">OTWARTE API</text>
+    <circle cx="0" cy="28" r="4" fill="#38bdf8"/>
+  </g>
+
+  <!-- Lewy Dół: STANDARDY CeZ -->
+  <g transform="translate(52, 370)">
+    <rect width="188" height="56" rx="15" fill="url(#cardBg)" stroke="#22d3ee" stroke-opacity="0.50" stroke-width="1.4"/>
+    <rect x="13" y="12" width="32" height="32" rx="9" fill="#06b6d4" fill-opacity="0.18"/>
+    <path d="M22 25 L29 21.5 L36 25 L29 28.5 Z M22 30 L29 33.5 L36 30" fill="none" stroke="#67e8f9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="54" y="33" fill="#f8fafc" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-weight="700" font-size="12" letter-spacing="0.4">STANDARDY CeZ</text>
+    <circle cx="188" cy="28" r="4" fill="#22d3ee"/>
+  </g>
+
+  <!-- Prawy Dół: CYBERODPORNOŚĆ -->
+  <g transform="translate(560, 370)">
+    <rect width="188" height="56" rx="15" fill="url(#cardBg)" stroke="#22d3ee" stroke-opacity="0.50" stroke-width="1.4"/>
+    <rect x="13" y="12" width="32" height="32" rx="9" fill="#06b6d4" fill-opacity="0.18"/>
+    <path d="M29 20 L36 23 V28.5 C36 32.5 33 35.5 29 37 C25 35.5 22 32.5 22 28.5 V23 Z" fill="none" stroke="#67e8f9" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M26.5 28.5 L28.5 30.5 L32 26.8" fill="none" stroke="#67e8f9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="51" y="33" fill="#f8fafc" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-weight="700" font-size="11.2" letter-spacing="0.3">CYBERODPORNOŚĆ</text>
+    <circle cx="0" cy="28" r="4" fill="#22d3ee"/>
+  </g>
+</svg>
+                    </div>
+                        <p class="text-xs sm:text-sm text-slate-500 text-center px-4">
+                            Pilotaże otwartego oprogramowania jako piaskownica regulacyjna łącząca systemy szpitalne (HIS/EDM), otwarte API (HL7 FHIR), standardy komunikacji CeZ oraz cyberodporność.
+                        </p>
+                    </div>
+                    <div class="pt-4 flex flex-wrap justify-center gap-3">
+                        <a href="https://ossp.pl/manifest-interoperacyjnosci/" target="_blank" rel="noopener"
+                           class="inline-flex items-center gap-2.5 text-sm font-bold text-white bg-sky-600 hover:bg-sky-700 px-5 py-3 rounded-xl shadow-sm transition">
+                            <i class="fas fa-file-signature text-xs"></i>
+                            <span>Manifest Interoperacyjności OSSP</span>
+                            <i class="fas fa-arrow-up-right-from-square text-[11px] opacity-80"></i>
+                        </a>
+                        <a href="https://ossp.pl/otwarte-standardy-komunikacji-cez-pod-lupa-ossp/" target="_blank" rel="noopener"
+                           class="inline-flex items-center gap-2.5 text-sm font-bold text-sky-700 bg-sky-50 hover:bg-sky-100 border border-sky-200 px-5 py-3 rounded-xl transition">
+                            <span>Otwarte standardy CeZ</span>
+                            <i class="fas fa-arrow-up-right-from-square text-[11px] opacity-80"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4 Filary Merytoryczne -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-slate-50 rounded-3xl border border-slate-100 p-7 card-hover">
+                    <div class="w-12 h-12 rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center text-xl mb-5">
+                        <i class="fas fa-scale-balanced"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">Strategia i Regulacje</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Kierunki polityki e-Zdrowia, wymogi regulacyjne oraz długofalowe, stabilne modele finansowania cyfryzacji podmiotów leczniczych.
+                    </p>
+                </div>
+
+                <div class="bg-slate-50 rounded-3xl border border-slate-100 p-7 card-hover">
+                    <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-xl mb-5">
+                        <i class="fas fa-shield-virus"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">Cyberodporność</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Odporność systemów informatycznych szpitala, ciągłość działania w sytuacjach kryzysowych, obrona aktywna i transfer ryzyka.
+                    </p>
+                </div>
+
+                <div class="bg-slate-50 rounded-3xl border border-slate-100 p-7 card-hover">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl mb-5">
+                        <i class="fas fa-code-branch"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">Interoperacyjność i gotowość na EHDS/EPDZ</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Realizacja postulatów Manifestu Interoperacyjności OSSP: otwarte standardy komunikacji IT, suwerenność oprogramowania i eliminacja <em>vendor lock-in</em>.
+                    </p>
+                </div>
+
+                <div class="bg-slate-50 rounded-3xl border border-slate-100 p-7 card-hover">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl mb-5">
+                        <i class="fas fa-compass-drafting"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">Modele Referencyjne i Piaskownica</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Ogłoszenie otwartych modeli referencyjnych oraz projektów pilotażowych OSSP i Deloitte pełniących rolę piaskownicy regulacyjnej.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AGENDA KONFERENCJI (BEZ CZĘŚCI ZAMKNIĘTEJ) -->
+    <section id="program" class="py-24 bg-slate-50 border-t border-slate-100 section-bg-motifs">
+        <div class="bg-motif-layer" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1400" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
+                <defs>
+                    <pattern id="agendaNetPattern" width="120" height="120" patternUnits="userSpaceOnUse">
+                        <circle cx="12" cy="12" r="1.2" fill="#0284c7" fill-opacity="0.08"/>
+                        <circle cx="60" cy="60" r="1.2" fill="#06b6d4" fill-opacity="0.08"/>
+                        <path d="M 12 12 L 60 60 L 108 12" fill="none" stroke="#0284c7" stroke-opacity="0.045" stroke-width="1"/>
+                    </pattern>
+                </defs>
+                <rect width="1600" height="1400" fill="url(#agendaNetPattern)"/>
+                <g fill="none" stroke="#0284c7" stroke-opacity="0.09" stroke-width="1.3">
+                    <circle cx="95" cy="240" r="72" stroke-dasharray="4 6"/>
+                    <circle cx="1505" cy="520" r="84" stroke-dasharray="5 6"/>
+                    <circle cx="110" cy="960" r="78" stroke-dasharray="4 6"/>
+                    <circle cx="1490" cy="1180" r="70" stroke-dasharray="4 6"/>
+                </g>
+                <g fill="none" stroke="#06b6d4" stroke-opacity="0.11" stroke-width="1.5" stroke-linecap="round">
+                    <path d="M 39 240 H 78 L 91 214 L 105 266 L 118 240 H 151"/>
+                    <path d="M 1434 960 H 1476 L 1491 932 L 1506 988 L 1521 960 H 1586"/>
+                </g>
+            </svg>
+        </div>
+        <div class="container mx-auto px-6 max-w-5xl">
+            <div class="text-center mb-16">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-sky-100 text-sky-700 text-xs font-bold uppercase tracking-wider mb-3">
+                    Harmonogram wydarzenia
+                </span>
+                <h2 class="text-4xl font-extrabold mb-4 text-slate-900">Agenda Konferencji</h2>
+                <p class="text-slate-500 text-lg">
+                    25 stycznia 2027 r. (poniedziałek) &nbsp;|&nbsp; Warszawa, al. Jana Pawła II 22 (Q22 – Deloitte)
+                </p>
+            </div>
+
+            <div class="space-y-5">
+
+                <!-- 11:00 - 11:30 Rejestracja i powitalna kawa -->
+                <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="flex items-center gap-5">
+                        <span class="w-12 h-12 bg-slate-100 text-slate-600 rounded-2xl flex items-center justify-center shrink-0">
+                            <i class="fas fa-mug-hot text-lg"></i>
+                        </span>
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-sky-600">11:00 – 11:30</span>
+                            <h3 class="text-lg sm:text-xl font-bold text-slate-800">Rejestracja uczestników i powitalna kawa</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 11:30 - 11:40 Uroczyste otwarcie konferencji -->
+                <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="flex items-center gap-5">
+                        <span class="w-12 h-12 bg-sky-100 text-sky-600 rounded-2xl flex items-center justify-center shrink-0">
+                            <i class="fas fa-microphone-lines text-lg"></i>
+                        </span>
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-sky-600">11:30 – 11:40</span>
+                            <h3 class="text-lg sm:text-xl font-bold text-slate-800">Uroczyste otwarcie konferencji</h3>
+                            <p class="text-sm text-slate-500 mt-1">Przedstawiciele Ogólnopolskiego Stowarzyszenia Szpitali Prywatnych (OSSP) oraz Deloitte</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 11:40 - 13:00 Panel I (wydłużony o 20 min: 80 min) -->
+                <details class="group bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden" open>
+                    <summary class="flex justify-between items-center p-6 sm:p-8 cursor-pointer list-none">
+                        <div class="flex items-center gap-5">
+                            <span class="w-12 h-12 bg-sky-600 text-white rounded-2xl flex items-center justify-center font-extrabold shrink-0">I</span>
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-sky-600">11:40 – 13:00</span>
+                                <h3 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">Panel I: Strategia, regulacje i stabilne finansowanie</h3>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-down text-slate-400 group-open:rotate-180 transition-transform ml-4"></i>
+                    </summary>
+                    <div class="px-6 sm:px-8 pb-8 pt-2 text-slate-600 border-t border-slate-100">
+                        <div class="pt-5 grid gap-6 md:grid-cols-12 text-sm">
+                            <div class="md:col-span-4 bg-slate-50 p-5 rounded-2xl border border-slate-100">
+                                <p class="text-xs uppercase tracking-wider font-bold text-sky-700 mb-2">Moderator</p>
+                                <p class="font-bold text-slate-900">Łukasz Bruski</p>
+                                <p class="text-slate-600 mt-0.5">Wiceprezes Zarządu OSSP, Prezes Centrum Słuchu i Mowy MEDINCUS</p>
+                            </div>
+                            <div class="md:col-span-8 p-2">
+                                <p class="text-xs uppercase tracking-wider font-bold text-slate-500 mb-3">Paneliści</p>
+                                <ul class="space-y-2.5 text-slate-700">
+                                    <li class="flex items-start gap-2.5">
+                                        <i class="fas fa-circle text-[6px] text-sky-500 mt-2 shrink-0"></i>
+                                        <span><strong class="text-slate-900">Jolanta Sobierańska-Grenda</strong> — Minister Zdrowia</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <i class="fas fa-circle text-[6px] text-sky-500 mt-2 shrink-0"></i>
+                                        <span><strong class="text-slate-900">Jarosław Sot</strong> — Dyrektor Centrum e-Zdrowia</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <i class="fas fa-circle text-[6px] text-sky-500 mt-2 shrink-0"></i>
+                                        <span><strong class="text-slate-900">Andrzej Sokołowski</strong> — Prezes Zarządu Ogólnopolskiego Stowarzyszenia Szpitali Prywatnych</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <i class="fas fa-circle text-[6px] text-sky-500 mt-2 shrink-0"></i>
+                                        <span><strong class="text-slate-900">Arkadiusz Grądkowski</strong> — Prezes Krajowej Izby Producentów Wyrobów Medycznych POLMED</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <i class="fas fa-circle text-[6px] text-sky-500 mt-2 shrink-0"></i>
+                                        <span><strong class="text-slate-900">Andrzej Zapaśnik</strong> — Prezes Zarządu Polskiej Fundacji Opieki Zintegrowanej, Prezes Przychodni BaltiMed</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <i class="fas fa-circle text-[6px] text-sky-500 mt-2 shrink-0"></i>
+                                        <span><strong class="text-slate-900">Katarzyna Fortak-Karasińska</strong> — Radca prawny, partner zarządzający Kancelarii F/K Legal</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <i class="fas fa-circle text-[6px] text-sky-500 mt-2 shrink-0"></i>
+                                        <span><strong class="text-slate-900">prof. dr hab. inż. Jacek Rumiński</strong> — Kierownik Katedry Inżynierii Biomedycznej Politechniki Gdańskiej</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- 13:00 - 13:20 Prezentacja strategiczna -->
+                <details class="group bg-gradient-to-r from-sky-50 to-cyan-50/60 rounded-3xl border border-sky-200 shadow-sm overflow-hidden" open>
+                    <summary class="flex justify-between items-center p-6 sm:p-8 cursor-pointer list-none">
+                        <div class="flex items-center gap-5">
+                            <span class="w-12 h-12 bg-cyan-600 text-white rounded-2xl flex items-center justify-center shrink-0">
+                                <i class="fas fa-rocket text-lg"></i>
+                            </span>
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2 mb-1">
+                                    <span class="text-xs font-bold uppercase tracking-wider text-cyan-700">13:00 – 13:20</span>
+                                    <span class="px-2.5 py-0.5 bg-cyan-600 text-white text-[10px] font-bold uppercase tracking-wider rounded-full">Prezentacja strategiczna</span>
+                                </div>
+                                <h3 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">Ogłoszenie modeli referencyjnych i projektów pilotażowych</h3>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-down text-slate-400 group-open:rotate-180 transition-transform ml-4"></i>
+                    </summary>
+                    <div class="px-6 sm:px-8 pb-8 pt-2 text-slate-700 border-t border-sky-200/70">
+                        <div class="pt-5">
+                            <p class="text-xs uppercase tracking-wider font-bold text-cyan-800 mb-3">Prelegenci</p>
+                            <div class="grid sm:grid-cols-2 gap-4 text-sm">
+                                <div class="bg-white p-5 rounded-2xl border border-sky-100 shadow-sm">
+                                    <p class="font-bold text-slate-900 text-base">Maciej Wiśniewski</p>
+                                    <p class="text-slate-600 mt-1">Pełnomocnik Zarządu OSSP ds. cyfryzacji i cyberbezpieczeństwa</p>
+                                </div>
+                                <div class="bg-white p-5 rounded-2xl border border-sky-100 shadow-sm">
+                                    <p class="font-bold text-slate-900 text-base">Władysław Mizia</p>
+                                    <p class="text-slate-600 mt-1">Dyrektor, Lider konsultingu dla sektora ochrony zdrowia, Deloitte</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- 13:20 - 13:40 Przerwa kawowa i networkingowa -->
+                <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="flex items-center gap-5">
+                        <span class="w-12 h-12 bg-amber-50 text-amber-600 rounded-2xl flex items-center justify-center shrink-0">
+                            <i class="fas fa-comments text-lg"></i>
+                        </span>
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-amber-600">13:20 – 13:40</span>
+                            <h3 class="text-lg sm:text-xl font-bold text-slate-800">Przerwa kawowa i networkingowa</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 13:40 - 14:30 Panel II (skrócony o 10 min: 50 min) -->
+                <details class="group bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden" open>
+                    <summary class="flex justify-between items-center p-6 sm:p-8 cursor-pointer list-none">
+                        <div class="flex items-center gap-5">
+                            <span class="w-12 h-12 bg-indigo-600 text-white rounded-2xl flex items-center justify-center font-extrabold shrink-0">II</span>
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">13:40 – 14:30</span>
+                                <h3 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">Panel II: Cyberbezpieczeństwo i odporność infrastruktury</h3>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-down text-slate-400 group-open:rotate-180 transition-transform ml-4"></i>
+                    </summary>
+                    <div class="px-6 sm:px-8 pb-8 pt-2 text-slate-600 border-t border-slate-100">
+                        <div class="pt-5 grid gap-6 md:grid-cols-12 text-sm">
+                            <div class="md:col-span-4 bg-slate-50 p-5 rounded-2xl border border-slate-100">
+                                <p class="text-xs uppercase tracking-wider font-bold text-indigo-700 mb-2">Moderator</p>
+                                <p class="font-bold text-slate-900">Krzysztof Macha</p>
+                                <p class="text-slate-600 mt-0.5">Wiceprezes Zarządu OSSP, Dyrektor OKULUS PLUS Centrum Okulistyki i Optometrii</p>
+                            </div>
+                            <div class="md:col-span-8 p-2">
+                                <p class="text-xs uppercase tracking-wider font-bold text-slate-500 mb-3">Paneliści</p>
+                                <ul class="space-y-2.5 text-slate-700">
+                                    <li class="flex items-start gap-2.5">
+                                        <i class="fas fa-circle text-[6px] text-indigo-500 mt-2 shrink-0"></i>
+                                        <span><strong class="text-slate-900">Paweł Dłużewski</strong> — Dyrektor Departamentu Zarządzania IT, CISO, LUX MED</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <i class="fas fa-circle text-[6px] text-indigo-500 mt-2 shrink-0"></i>
+                                        <span><strong class="text-slate-900">Andrzej Jarczyk</strong> — Prezes Zarządu TUW PZUW</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <i class="fas fa-circle text-[6px] text-indigo-500 mt-2 shrink-0"></i>
+                                        <span><strong class="text-slate-900">Tomasz Jaworski</strong> — Dyrektor ds. Cyberbezpieczeństwa w Sektorze Zdrowia, Palo Alto Networks</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <i class="fas fa-circle text-[6px] text-indigo-500 mt-2 shrink-0"></i>
+                                        <span><strong class="text-slate-900">Paweł Dobrzański</strong> — Chief Defence Advisor, T-Mobile</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <i class="fas fa-circle text-[6px] text-indigo-500 mt-2 shrink-0"></i>
+                                        <span><strong class="text-slate-900">Michał Zdunowski</strong> — Prezes Fundacji ShieldNet</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- 14:30 - 15:20 Panel III (skrócony o 10 min: 50 min) -->
+                <details class="group bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden" open>
+                    <summary class="flex justify-between items-center p-6 sm:p-8 cursor-pointer list-none">
+                        <div class="flex items-center gap-5">
+                            <span class="w-12 h-12 bg-emerald-600 text-white rounded-2xl flex items-center justify-center font-extrabold shrink-0">III</span>
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">14:30 – 15:20</span>
+                                <h3 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">Panel III: Interoperacyjność i suwerenność oprogramowania medycznego</h3>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-down text-slate-400 group-open:rotate-180 transition-transform ml-4"></i>
+                    </summary>
+                    <div class="px-6 sm:px-8 pb-8 pt-2 text-slate-600 border-t border-slate-100">
+                        <div class="pt-5 grid gap-6 md:grid-cols-12 text-sm">
+                            <div class="md:col-span-4 bg-slate-50 p-5 rounded-2xl border border-slate-100">
+                                <p class="text-xs uppercase tracking-wider font-bold text-emerald-700 mb-2">Moderator</p>
+                                <p class="font-bold text-slate-900">Stanisław Pitucha</p>
+                                <p class="text-slate-600 mt-0.5">Ekspert i menedżer w obszarze ochrony zdrowia oraz szkolnictwa wyższego</p>
+                            </div>
+                            <div class="md:col-span-8 p-2">
+                                <p class="text-xs uppercase tracking-wider font-bold text-slate-500 mb-3">Paneliści</p>
+                                <ul class="space-y-2.5 text-slate-700">
+                                    <li class="flex items-start gap-2.5">
+                                        <i class="fas fa-circle text-[6px] text-emerald-500 mt-2 shrink-0"></i>
+                                        <span><strong class="text-slate-900">dr Maria Libura</strong> — Kierownik Zakładu Dydaktyki i Symulacji Medycznej Collegium Medicum UWM</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <i class="fas fa-circle text-[6px] text-emerald-500 mt-2 shrink-0"></i>
+                                        <span><strong class="text-slate-900">Monika Rogalska</strong> — Dyrektor Szpitala Uniwersyteckiego nr 2 im. dr. Jana Biziela w Bydgoszczy, Członek Zarządu Polskiej Unii Szpitali Klinicznych</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <i class="fas fa-circle text-[6px] text-emerald-500 mt-2 shrink-0"></i>
+                                        <span><strong class="text-slate-900">Paweł Chodyniak</strong> — Prezes Zarządu Powiatowego Centrum Zdrowia Sp. z o.o. w Malborku, Członek Rady Ogólnopolskiego Związku Pracodawców Szpitali Powiatowych</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <i class="fas fa-circle text-[6px] text-emerald-500 mt-2 shrink-0"></i>
+                                        <span><strong class="text-slate-900">Paweł Walicki</strong> — Członek Zarządu Pracodawcy dla Zdrowia, Prezes Zarządu Grupy Centrum Medyczne CMP</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <i class="fas fa-circle text-[6px] text-emerald-500 mt-2 shrink-0"></i>
+                                        <span><strong class="text-slate-900">Piotr Kraszewski</strong> — Wiceprezes Pomorskiego Centrum Reumatologii w Sopocie</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- 15:20 - 15:30 Podsumowanie -->
+                <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="flex items-center gap-5">
+                        <span class="w-12 h-12 bg-slate-100 text-slate-700 rounded-2xl flex items-center justify-center shrink-0">
+                            <i class="fas fa-flag-checkered text-lg"></i>
+                        </span>
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">15:20 – 15:30</span>
+                            <h3 class="text-lg sm:text-xl font-bold text-slate-800">Podsumowanie i oficjalne zamknięcie części merytorycznej</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 15:30 Obiad z networkingiem -->
+                <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="flex items-center gap-5">
+                        <span class="w-12 h-12 bg-sky-50 text-sky-600 rounded-2xl flex items-center justify-center shrink-0">
+                            <i class="fas fa-utensils text-lg"></i>
+                        </span>
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-sky-600">15:30</span>
+                            <h3 class="text-lg sm:text-xl font-bold text-slate-800">Obiad z networkingiem</h3>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- PARTNERZY -->
+    <section id="partnerzy" class="py-20 bg-white section-bg-motifs">
+        <div class="bg-motif-layer" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
+                <g fill="none" stroke="#0284c7" stroke-opacity="0.075" stroke-width="1.2">
+                    <circle cx="120" cy="220" r="95" stroke-dasharray="4 6"/>
+                    <circle cx="1480" cy="340" r="105" stroke-dasharray="5 6"/>
+                    <circle cx="130" cy="840" r="88" stroke-dasharray="4 6"/>
+                    <circle cx="1470" cy="940" r="92" stroke-dasharray="5 6"/>
+                    <path d="M 215 220 L 310 150 M 1375 340 L 1280 410 M 218 840 L 320 900"/>
+                </g>
+                <g fill="#0284c7" fill-opacity="0.07">
+                    <circle cx="215" cy="220" r="3"/>
+                    <circle cx="1375" cy="340" r="3"/>
+                    <circle cx="218" cy="840" r="3"/>
+                    <circle cx="1378" cy="940" r="3"/>
+                </g>
+            </svg>
+        </div>
+        <div class="mb-20 text-center container mx-auto px-6">
+            <h2 class="text-3xl font-extrabold text-slate-900 mb-12 flex items-center justify-center gap-4">
+                <span class="h-px w-12 bg-slate-200"></span>
+                Gospodarz i Partner Strategiczny
+                <span class="h-px w-12 bg-slate-200"></span>
+            </h2>
+            <div class="flex justify-center items-center">
+                <a href="https://www.deloitte.com/pl/" target="_blank" rel="noopener" class="logo-item w-80">
+                    <img src="logo DELOITTE.png" alt="Deloitte" onerror="this.src='https://placehold.co/240x70/ffffff/1e3a8a?text=Deloitte.'">
+                </a>
+            </div>
+        </div>
+
+        <div class="mb-20 text-center container mx-auto px-6">
+            <h2 class="text-3xl font-extrabold text-slate-900 mb-12 flex items-center justify-center gap-4">
+                <span class="h-px w-12 bg-slate-200"></span>
+                Partnerzy Instytucjonalni
+                <span class="h-px w-12 bg-slate-200"></span>
+            </h2>
+            <div class="logo-grid">
+                <a href="https://www.uniaszpitali.pl/" target="_blank" rel="noopener" class="logo-item">
+                    <img src="logo PUSK.png" alt="Polska Unia Szpitali Klinicznych" onerror="this.src='https://placehold.co/200x60/ffffff/0f172a?text=PUSK'">
+                </a>
+                <a href="https://pracodawcydlazdrowia.pl/" target="_blank" rel="noopener" class="logo-item">
+                    <img src="logo PdZ.png" alt="Pracodawcy dla Zdrowia" onerror="this.src='https://placehold.co/200x60/ffffff/0f172a?text=Pracodawcy+dla+Zdrowia'">
+                </a>
+                <a href="https://polmed.org.pl/" target="_blank" rel="noopener" class="logo-item">
+                    <img src="logo POLMED.png" alt="POLMED" onerror="this.src='https://placehold.co/200x60/ffffff/0f172a?text=POLMED'">
+                </a>
+                <a href="https://federacjapz.pl/" target="_blank" rel="noopener" class="logo-item">
+                    <img src="logo PZ.png" alt="Porozumienie Zielonogórskie" class="logo-scale-pz" onerror="this.src='https://placehold.co/200x60/ffffff/008744?text=Porozumienie+Zielonog%C3%B3rskie'">
+                </a>
+                <a href="https://ozpsp.pl/" target="_blank" rel="noopener" class="logo-item">
+                    <img src="logo OZPSP.png" alt="Ogólnopolski Związek Pracodawców Szpitali Powiatowych" onerror="this.src='https://placehold.co/200x60/ffffff/0f172a?text=OZPSP'">
+                </a>
+                <a href="https://www.pzu.pl/" target="_blank" rel="noopener" class="logo-item">
+                    <img src="logo PZU.png" alt="PZU" onerror="this.src='https://placehold.co/200x60/ffffff/005596?text=PZU'">
+                </a>
+                <a href="https://cez.gov.pl/" target="_blank" rel="noopener" class="logo-item">
+                    <img src="logo CeZ.png" alt="Centrum e-Zdrowia" onerror="this.src='https://placehold.co/200x60/ffffff/0f172a?text=Centrum+e-Zdrowia'">
+                </a>
+                <a href="https://nil.org.pl/" target="_blank" rel="noopener" class="logo-item">
+                    <img src="logo NIL IN.png" alt="NIL IN – Sieć Lekarzy Innowatorów" onerror="this.src='https://placehold.co/200x60/ffffff/0f172a?text=NIL+IN'">
+                </a>
+                <a href="https://www.hbi.pl/" target="_blank" rel="noopener" class="logo-item">
+                    <img src="logo HBI.png" alt="Health Business Innovations" onerror="this.src='https://placehold.co/200x60/ffffff/0f172a?text=Health+Business+Innovations'">
+                </a>
+                <a href="https://mcsc.pl/" target="_blank" rel="noopener" class="logo-item">
+                    <img src="logo MCSC.png" alt="MCSC – Hospital Leadership Innovation" onerror="if(!this.dataset.alt){this.dataset.alt='1';this.src='logo MCSC.png';}else{this.src='https://placehold.co/200x60/ffffff/0f172a?text=MCSC';}">
+                </a>
+            </div>
+        </div>
+
+        <div class="mb-20 text-center container mx-auto px-6">
+            <h2 class="text-3xl font-extrabold text-slate-900 mb-12 flex items-center justify-center gap-4">
+                <span class="h-px w-12 bg-slate-200"></span>
+                Partnerzy Merytoryczni i Technologiczni
+                <span class="h-px w-12 bg-slate-200"></span>
+            </h2>
+            <div class="logo-grid">
+                <a href="https://www.paloaltonetworks.com/" target="_blank" rel="noopener" class="logo-item">
+                    <img src="logo PALOALTO.png" alt="Palo Alto Networks" onerror="this.src='https://placehold.co/200x60/ffffff/0f172a?text=Palo+Alto+Networks'">
+                </a>
+                <a href="https://www.t-mobile.pl/" target="_blank" rel="noopener" class="logo-item">
+                    <img src="lgo T-Mobile.png" alt="T-Mobile" class="logo-scale-tmobile" onerror="if(!this.dataset.alt){this.dataset.alt='1';this.src='logo T-Mobile.png';}else{this.src='https://placehold.co/200x60/ffffff/e20074?text=T-Mobile';}">
+                </a>
+                <a href="https://vitreo.pl/" target="_blank" rel="noopener" class="logo-item">
+                    <img src="logo WAMASOFT.png" alt="WAMA SOFT" onerror="this.src='https://placehold.co/200x60/ffffff/0f172a?text=WAMA+SOFT'">
+                </a>
+                <a href="https://www.medbase.fi/pl/" target="_blank" rel="noopener" class="logo-item">
+                    <img src="logo MEDBASE.png" alt="MEDBASE" onerror="this.src='https://placehold.co/200x60/ffffff/0f172a?text=MEDBASE'">
+                </a>
+                <a href="https://medtechs.pl/" target="_blank" rel="noopener" class="logo-item">
+                    <img src="logo MEDTECHSOLUTIONS.png" alt="MedTech Solutions" onerror="this.src='https://placehold.co/200x60/ffffff/0f172a?text=MedTech+Solutions'">
+                </a>
+                <a href="https://www.gehealthcare.pl/" target="_blank" rel="noopener" class="logo-item">
+                    <img src="logo GE.png" alt="GE HealthCare" onerror="this.src='https://placehold.co/200x60/ffffff/0f172a?text=GE+HealthCare'">
+                </a>
+                <a href="https://shieldnet.eu/" target="_blank" rel="noopener" class="logo-item">
+                    <img src="logo ShieldNet.png" alt="Fundacja ShieldNet" onerror="if(!this.dataset.alt){this.dataset.alt='1';this.src='logo SHIELDNET.png';}else{this.src='https://placehold.co/200x60/ffffff/0f172a?text=ShieldNet';}">
+                </a>
+            </div>
+        </div>
+
+        <div class="mb-20 text-center container mx-auto px-6">
+            <h2 class="text-3xl font-extrabold text-slate-900 mb-12 flex items-center justify-center gap-4">
+                <span class="h-px w-12 bg-slate-200"></span>
+                Patronat Medialny
+                <span class="h-px w-12 bg-slate-200"></span>
+            </h2>
+            <div class="logo-grid">
+                <a href="https://dlaszpitali.pl/" target="_blank" rel="noopener" class="logo-item">
+                    <img src="logo dlaszpitali_pl.png" alt="dlaszpitali.pl – Serwis OPM" onerror="this.src='https://placehold.co/200x60/ffffff/0f172a?text=dlaszpitali.pl'">
+                </a>
+                <a href="https://www.termedia.pl/mz" target="_blank" rel="noopener" class="logo-item">
+                    <img src="logo MZ.png" alt="Menedżer Zdrowia" onerror="this.src='https://placehold.co/200x60/ffffff/0f172a?text=Mened%C5%BCer+Zdrowia'">
+                </a>
+                <a href="https://mzdrowie.pl/" target="_blank" rel="noopener" class="logo-item">
+                    <img src="logo mzdrowie.png" alt="mZdrowie.pl" onerror="this.src='https://placehold.co/200x60/ffffff/0f172a?text=mZdrowie.pl'">
+                </a>
+            </div>
+        </div>
+
+        <div class="mb-12 text-center container mx-auto px-6">
+            <h2 class="text-3xl font-extrabold text-slate-900 mb-12 flex items-center justify-center gap-4">
+                <span class="h-px w-12 bg-slate-200"></span>
+                Organizacja
+                <span class="h-px w-12 bg-slate-200"></span>
+            </h2>
+            <div class="flex justify-center items-center max-w-4xl mx-auto">
+                <a href="https://www.infosynergie.pl/" target="_blank" rel="noopener" class="logo-item w-72">
+                    <img src="Logo InfoSynergie 3D.png" alt="InfoSynergie" onerror="this.src='https://placehold.co/200x60/ffffff/0f172a?text=InfoSynergie'">
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- RELACJA Z POPRZEDNIEJ EDYCJI (NOWOCZESNY SZPITAL 2026) -->
+    <section id="edycja-2026" class="py-16 bg-slate-50 border-t border-slate-200/80 section-bg-motifs">
+        <div class="bg-motif-layer" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 300" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
+                <g fill="none" stroke="#0284c7" stroke-opacity="0.09" stroke-width="1.2">
+                    <circle cx="150" cy="150" r="76" stroke-dasharray="4 6"/>
+                    <circle cx="1450" cy="150" r="76" stroke-dasharray="4 6"/>
+                </g>
+                <g fill="#0284c7" fill-opacity="0.075">
+                    <path d="M 144 132 H 156 V 144 H 168 V 156 H 156 V 168 H 144 V 156 H 132 V 144 H 144 Z"/>
+                    <path d="M 1444 132 H 1456 V 144 H 1468 V 156 H 1456 V 168 H 1444 V 156 H 1432 V 144 H 1444 Z"/>
+                </g>
+            </svg>
+        </div>
+        <div class="container mx-auto px-6 max-w-5xl">
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-8 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-8">
+                <div class="space-y-3 text-center md:text-left max-w-2xl">
+                    <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-sky-100 text-sky-800 text-xs font-bold uppercase tracking-wider">
+                        <i class="fas fa-clock-rotate-left"></i> Poprzednia edycja &bull; 9 marca 2026
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
+                        Podsumowanie i fotorelacja z konferencji Nowoczesny Szpital 2026
+                    </h2>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                        Zobacz pełną relację, wnioski z debat eksperckich, premierę <strong>CyberManual OSSP</strong> oraz galerię zdjęć z ubiegłorocznej edycji wydarzenia na oficjalnej stronie Stowarzyszenia.
+                    </p>
+                </div>
+                <div class="shrink-0">
+                    <a href="https://ossp.pl/podsumowanie-konferencji-nowoczesny-szpital-2026/" target="_blank" rel="noopener"
+                       class="inline-flex items-center gap-3 bg-sky-600 hover:bg-sky-700 text-white font-bold px-7 py-4 rounded-2xl shadow-lg shadow-sky-200 transition text-sm sm:text-base">
+                        <i class="fas fa-camera-retro"></i>
+                        <span>Zobacz relację i zdjęcia</span>
+                        <i class="fas fa-arrow-up-right-from-square text-xs opacity-80"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- REJESTRACJA -->
+    <section id="rejestracja" class="py-24 bg-slate-900 text-white relative overflow-hidden">
+        <div class="absolute inset-0 cyber-grid-overlay pointer-events-none opacity-60"></div>
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="max-w-4xl mx-auto bg-gradient-to-br from-slate-800/95 to-slate-900/95 backdrop-blur-md rounded-[2.5rem] p-8 sm:p-12 md:p-16 border border-slate-700 shadow-2xl">
+
+                <div id="form-container">
+                    <div class="text-center mb-10">
+                        <span class="inline-block px-4 py-1.5 rounded-full bg-sky-500/15 border border-sky-400/30 text-cyan-300 text-xs font-bold uppercase tracking-wider mb-4">
+                            25 stycznia 2027 &bull; Warszawa, Q22
+                        </span>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold mb-4 text-white">Zarejestruj się na konferencję</h2>
+                        <p class="text-slate-400 max-w-xl mx-auto">
+                            Potwierdź udział w konferencji <strong>Nowoczesny Szpital 2027</strong> poświęconej cyberodporności oraz interoperacyjności systemów medycznych.
+                        </p>
+                    </div>
+
+                    <form id="contactForm" class="grid md:grid-cols-2 gap-6">
+                        <input type="text" name="imie" placeholder="Imię i Nazwisko" required
+                               class="w-full px-6 py-4 rounded-xl bg-slate-800 border border-slate-700 text-white placeholder-slate-400 focus:outline-none focus:border-sky-500 transition">
+
+                        <input type="email" name="email" placeholder="Adres e-mail" required
+                               class="w-full px-6 py-4 rounded-xl bg-slate-800 border border-slate-700 text-white placeholder-slate-400 focus:outline-none focus:border-sky-500 transition">
+
+                        <div class="md:col-span-2">
+                            <input type="text" name="organizacja" placeholder="Nazwa Szpitala / Organizacji" required
+                                   class="w-full px-6 py-4 rounded-xl bg-slate-800 border border-slate-700 text-white placeholder-slate-400 focus:outline-none focus:border-sky-500 transition">
+                        </div>
+
+                        <div class="md:col-span-2">
+                            <input type="text" name="funkcja" placeholder="Stanowisko / Funkcja w Organizacji" required
+                                   class="w-full px-6 py-4 rounded-xl bg-slate-800 border border-slate-700 text-white placeholder-slate-400 focus:outline-none focus:border-sky-500 transition">
+                        </div>
+
+                        <input type="hidden" name="_subject" value="Nowe zgłoszenie: Konferencja Nowoczesny Szpital 2027 (OSSP)">
+                        <input type="hidden" name="_captcha" value="false">
+
+                        <button type="submit" id="submitBtn" class="md:col-span-2 bg-sky-600 text-white font-bold py-5 rounded-xl hover:bg-sky-500 transition shadow-xl shadow-sky-900/40 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed text-lg">
+                            Wyślij zgłoszenie
+                        </button>
+                    </form>
+                </div>
+
+                <div id="successMessage" class="hidden text-center py-8 animate-fade-in">
+                    <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-emerald-500/20 text-emerald-400 mb-8 border border-emerald-500/30 shadow-[0_0_30px_rgba(16,185,129,0.2)]">
+                        <i class="fas fa-check text-4xl"></i>
+                    </div>
+                    <h3 class="text-3xl font-bold text-white mb-6">Dziękujemy za rejestrację</h3>
+                    <p class="text-slate-300 text-lg leading-relaxed max-w-xl mx-auto">
+                        Twoje zgłoszenie na konferencję <strong>Nowoczesny Szpital 2027</strong> zostało pomyślnie wysłane. Wkrótce otrzymasz wiadomość e-mail z potwierdzeniem udziału.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- STOPKA -->
+    <footer class="bg-slate-950 py-12 text-slate-500 border-t border-slate-900">
+        <div class="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8 text-center md:text-left">
+            <div class="flex items-center gap-8">
+                <div class="flex items-center gap-2">
+                    <img src="logo OSSP blue.png" alt="Logo OSSP" class="h-6 opacity-75" onerror="this.src='https://placehold.co/80x30/0284c7/ffffff?text=OSSP'">
+                </div>
+                <div class="flex items-center gap-2">
+                    <img src="logo UEHP.png" alt="Logo UEHP" class="h-6 opacity-75" onerror="this.src='https://placehold.co/80x30/1e3a8a/ffffff?text=UEHP'">
+                </div>
+            </div>
+            <p class="text-xs">&copy; 2027 Ogólnopolskie Stowarzyszenie Szpitali Prywatnych (OSSP) &bull; modernhospital.pl</p>
+        </div>
+    </footer>
+
+    <!-- SKRYPTY -->
+    <script>
+        // Menu mobilne
+        const btn = document.getElementById('menuBtn');
+        const menu = document.getElementById('mobileMenu');
+        btn.addEventListener('click', () => menu.classList.toggle('hidden'));
+        menu.querySelectorAll('a').forEach(a =>
+            a.addEventListener('click', () => menu.classList.add('hidden'))
+        );
+
+        // Obsługa formularza rejestracyjnego (FormSubmit)
+        const form = document.getElementById('contactForm');
+        const formContainer = document.getElementById('form-container');
+        const successMessage = document.getElementById('successMessage');
+        const submitBtn = document.getElementById('submitBtn');
+
+        const FORMSUBMIT_EMAIL = 'maciej.wisniewski@infosynergie.pl';
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            submitBtn.innerText = 'Wysyłanie...';
+            submitBtn.disabled = true;
+
+            const formData = new FormData(form);
+
+            fetch(`https://formsubmit.co/ajax/${FORMSUBMIT_EMAIL}`, {
+                method: "POST",
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                formContainer.classList.add('hidden');
+                successMessage.classList.remove('hidden');
+                form.reset();
+                successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                submitBtn.innerText = 'Błąd wysyłania. Spróbuj ponownie.';
+                submitBtn.disabled = false;
+                alert("Wystąpił problem z wysłaniem formularza. Sprawdź połączenie internetowe.");
+            });
+        });
+    </script>
+
+</body>
+</html>
