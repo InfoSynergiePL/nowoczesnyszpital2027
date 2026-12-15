@@ -196,7 +196,7 @@
                 <a href="#edycja-2026" class="hover:text-sky-600 transition flex items-center gap-1.5">
                     <i class="fas fa-camera-retro text-sky-500 text-xs"></i> Edycja 2026
                 </a>
-                <a href="#rejestracja" class="bg-sky-600 text-white px-6 py-3 rounded-xl hover:bg-sky-700 transition shadow-lg shadow-sky-200">Rejestracja</a>
+                <!-- Tymczasowo ukryte: <a href="#rejestracja" class="bg-sky-600 text-white px-6 py-3 rounded-xl hover:bg-sky-700 transition shadow-lg shadow-sky-200">Rejestracja</a> -->
             </div>
         </div>
     </nav>
@@ -208,7 +208,7 @@
             <a href="#program">Agenda</a>
             <a href="#partnerzy">Partnerzy</a>
             <a href="#edycja-2026" class="flex items-center gap-2"><i class="fas fa-camera-retro text-sky-600 text-sm"></i> Relacja z edycji 2026</a>
-            <a href="#rejestracja" class="bg-sky-600 text-white px-6 py-3 rounded-xl text-center">Rejestracja</a>
+            <!-- Tymczasowo ukryte: <a href="#rejestracja" class="bg-sky-600 text-white px-6 py-3 rounded-xl text-center">Rejestracja</a> -->
         </div>
     </div>
 
@@ -339,9 +339,11 @@
                 </div>
 
                 <div class="flex flex-col sm:flex-row gap-4 sm:gap-5 justify-center">
+                    <!-- Tymczasowo ukryte:
                     <a href="#rejestracja" class="bg-sky-600 text-white px-9 py-4 sm:py-5 rounded-2xl font-bold text-lg sm:text-xl hover:bg-sky-500 transition shadow-2xl shadow-sky-900/60 text-center">
                         Weź udział w wydarzeniu
                     </a>
+                    -->
                     <a href="#program" class="glass-effect text-white px-9 py-4 sm:py-5 rounded-2xl font-bold text-lg sm:text-xl hover:bg-white/20 transition text-center border border-white/30">
                         Zobacz agendę
                     </a>
@@ -585,8 +587,8 @@
                         <div class="pt-5 grid gap-6 md:grid-cols-12 text-sm">
                             <div class="md:col-span-4 bg-slate-50 p-5 rounded-2xl border border-slate-100">
                                 <p class="text-xs uppercase tracking-wider font-bold text-sky-700 mb-2">Moderator</p>
-                                <p class="font-bold text-slate-900">Krzysztof Macha</p>
-                                <p class="text-slate-600 mt-0.5">Wiceprezes Zarządu OSSP, Prezes Centrum Okulistyki i Optometrii OKULUS PLUS</p>
+                                <p class="font-bold text-slate-900">Robert Mołdach</p>
+                                <p class="text-slate-600 mt-0.5">Prezes Fundacji Porozumienie dla Wartości Publicznej, ekspert ochrony zdrowia</p>
                             </div>
                             <div class="md:col-span-8 p-2">
                                 <p class="text-xs uppercase tracking-wider font-bold text-slate-500 mb-3">Paneliści</p>
@@ -617,7 +619,7 @@
                                     </li>
                                     <li class="flex items-start gap-2.5">
                                         <i class="fas fa-circle text-[6px] text-sky-500 mt-2 shrink-0"></i>
-                                        <span><strong class="text-slate-900">prof. dr hab. inż. Jacek Rumiński</strong> — Kierownik Katedry Inżynierii Biomedycznej Politechniki Gdańskiej</span>
+                                        <span><strong class="text-slate-900">dr Jan Oleszczuk-Zygmuntowski</strong> — Prezes Zarządu PLZ Spółdzielni (CoopTech Hub), Współprzewodniczący Polskiej Sieci Ekonomii</span>
                                     </li>
                                 </ul>
                             </div>
@@ -625,7 +627,36 @@
                     </div>
                 </details>
 
-                <!-- 13:00 - 13:20 Prezentacja strategiczna -->
+                <!-- 13:00 - 13:15 Wykład wprowadzający -->
+                <details class="group bg-gradient-to-r from-sky-50/90 to-white rounded-3xl border border-sky-200 shadow-sm overflow-hidden" open>
+                    <summary class="flex justify-between items-center p-6 sm:p-8 cursor-pointer list-none">
+                        <div class="flex items-center gap-5">
+                            <span class="w-12 h-12 bg-sky-600 text-white rounded-2xl flex items-center justify-center shrink-0">
+                                <i class="fas fa-chalkboard-user text-lg"></i>
+                            </span>
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2 mb-1">
+                                    <span class="text-xs font-bold uppercase tracking-wider text-sky-700">13:00 – 13:15</span>
+                                    <span class="px-2.5 py-0.5 bg-sky-600 text-white text-[10px] font-bold uppercase tracking-wider rounded-full">Wykład wprowadzający</span>
+                                </div>
+                                <h3 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">Bezpieczeństwo cyfrowe i otwarte standardy w dobie EHDS/EPDZ</h3>
+                                <p class="text-sm text-slate-500 mt-1">Wstęp do ogłoszenia modeli referencyjnych i projektów pilotażowych</p>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-down text-slate-400 group-open:rotate-180 transition-transform ml-4"></i>
+                    </summary>
+                    <div class="px-6 sm:px-8 pb-8 pt-2 text-slate-700 border-t border-sky-200/70">
+                        <div class="pt-5">
+                            <p class="text-xs uppercase tracking-wider font-bold text-sky-800 mb-3">Prelegent</p>
+                            <div class="bg-white p-5 rounded-2xl border border-sky-100 shadow-sm text-sm">
+                                <p class="font-bold text-slate-900 text-base">prof. dr hab. inż. Jacek Rumiński</p>
+                                <p class="text-slate-600 mt-1">Kierownik Katedry Inżynierii Biomedycznej Politechniki Gdańskiej</p>
+                            </div>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- 13:15 - 13:30 Prezentacja strategiczna -->
                 <details class="group bg-gradient-to-r from-sky-50 to-cyan-50/60 rounded-3xl border border-sky-200 shadow-sm overflow-hidden" open>
                     <summary class="flex justify-between items-center p-6 sm:p-8 cursor-pointer list-none">
                         <div class="flex items-center gap-5">
@@ -634,7 +665,7 @@
                             </span>
                             <div>
                                 <div class="flex flex-wrap items-center gap-2 mb-1">
-                                    <span class="text-xs font-bold uppercase tracking-wider text-cyan-700">13:00 – 13:20</span>
+                                    <span class="text-xs font-bold uppercase tracking-wider text-cyan-700">13:15 – 13:30</span>
                                     <span class="px-2.5 py-0.5 bg-cyan-600 text-white text-[10px] font-bold uppercase tracking-wider rounded-full">Prezentacja strategiczna</span>
                                 </div>
                                 <h3 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">Ogłoszenie modeli referencyjnych i projektów pilotażowych</h3>
@@ -659,26 +690,26 @@
                     </div>
                 </details>
 
-                <!-- 13:20 - 13:40 Przerwa kawowa i networkingowa -->
+                <!-- 13:30 - 13:50 Przerwa kawowa i networkingowa -->
                 <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div class="flex items-center gap-5">
                         <span class="w-12 h-12 bg-amber-50 text-amber-600 rounded-2xl flex items-center justify-center shrink-0">
                             <i class="fas fa-comments text-lg"></i>
                         </span>
                         <div>
-                            <span class="text-xs font-bold uppercase tracking-wider text-amber-600">13:20 – 13:40</span>
+                            <span class="text-xs font-bold uppercase tracking-wider text-amber-600">13:30 – 13:50</span>
                             <h3 class="text-lg sm:text-xl font-bold text-slate-800">Przerwa kawowa i networkingowa</h3>
                         </div>
                     </div>
                 </div>
 
-                <!-- 13:40 - 14:30 Panel II (skrócony o 10 min: 50 min) -->
+                <!-- 13:50 - 14:40 Panel II (50 min) -->
                 <details class="group bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden" open>
                     <summary class="flex justify-between items-center p-6 sm:p-8 cursor-pointer list-none">
                         <div class="flex items-center gap-5">
                             <span class="w-12 h-12 bg-indigo-600 text-white rounded-2xl flex items-center justify-center font-extrabold shrink-0">II</span>
                             <div>
-                                <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">13:40 – 14:30</span>
+                                <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">13:50 – 14:40</span>
                                 <h3 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">Panel II: Interoperacyjność i suwerenność oprogramowania medycznego</h3>
                             </div>
                         </div>
@@ -694,6 +725,10 @@
                             <div class="md:col-span-8 p-2">
                                 <p class="text-xs uppercase tracking-wider font-bold text-slate-500 mb-3">Uczestnicy</p>
                                 <ul class="space-y-2.5 text-slate-700">
+                                    <li class="flex items-start gap-2.5">
+                                        <i class="fas fa-circle text-[6px] text-indigo-500 mt-2 shrink-0"></i>
+                                        <span><strong class="text-slate-900">Stefan Świątkowski</strong> — Członek Zarządu Bonifraterskiego Centrum Medycznego (OSSP)</span>
+                                    </li>
                                     <li class="flex items-start gap-2.5">
                                         <i class="fas fa-circle text-[6px] text-indigo-500 mt-2 shrink-0"></i>
                                         <span><strong class="text-slate-900">dr Maria Libura</strong> — Kierownik Zakładu Dydaktyki i Symulacji Medycznej Collegium Medicum UWM</span>
@@ -720,13 +755,13 @@
                     </div>
                 </details>
 
-                <!-- 14:30 - 15:20 Panel III (skrócony o 10 min: 50 min) -->
+                <!-- 14:40 - 15:30 Panel III (50 min) -->
                 <details class="group bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden" open>
                     <summary class="flex justify-between items-center p-6 sm:p-8 cursor-pointer list-none">
                         <div class="flex items-center gap-5">
                             <span class="w-12 h-12 bg-emerald-600 text-white rounded-2xl flex items-center justify-center font-extrabold shrink-0">III</span>
                             <div>
-                                <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">14:30 – 15:20</span>
+                                <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">14:40 – 15:30</span>
                                 <h3 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">Panel III: Cyberodporność systemów informatycznych w ochronie zdrowia</h3>
                             </div>
                         </div>
@@ -752,6 +787,10 @@
                                     </li>
                                     <li class="flex items-start gap-2.5">
                                         <i class="fas fa-circle text-[6px] text-emerald-500 mt-2 shrink-0"></i>
+                                        <span><strong class="text-slate-900">Paweł Molski</strong> — Wiceprezes Zarządu Szpitala Eskulap w Osielsku (OSSP)</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <i class="fas fa-circle text-[6px] text-emerald-500 mt-2 shrink-0"></i>
                                         <span><strong class="text-slate-900">Grzegorz Brzeziński</strong> — Założyciel ANTREZ Medical Systems, twórca systemu OpenCARE</span>
                                     </li>
                                     <li class="flex items-start gap-2.5">
@@ -768,27 +807,27 @@
                     </div>
                 </details>
 
-                <!-- 15:20 - 15:30 Podsumowanie -->
+                <!-- 15:30 - 15:40 Podsumowanie -->
                 <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div class="flex items-center gap-5">
                         <span class="w-12 h-12 bg-slate-100 text-slate-700 rounded-2xl flex items-center justify-center shrink-0">
                             <i class="fas fa-flag-checkered text-lg"></i>
                         </span>
                         <div>
-                            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">15:20 – 15:30</span>
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">15:30 – 15:40</span>
                             <h3 class="text-lg sm:text-xl font-bold text-slate-800">Podsumowanie i oficjalne zamknięcie części merytorycznej</h3>
                         </div>
                     </div>
                 </div>
 
-                <!-- 15:30 Obiad z networkingiem -->
+                <!-- 15:40 Obiad z networkingiem -->
                 <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div class="flex items-center gap-5">
                         <span class="w-12 h-12 bg-sky-50 text-sky-600 rounded-2xl flex items-center justify-center shrink-0">
                             <i class="fas fa-utensils text-lg"></i>
                         </span>
                         <div>
-                            <span class="text-xs font-bold uppercase tracking-wider text-sky-600">15:30</span>
+                            <span class="text-xs font-bold uppercase tracking-wider text-sky-600">15:40</span>
                             <h3 class="text-lg sm:text-xl font-bold text-slate-800">Obiad z networkingiem</h3>
                         </div>
                     </div>
@@ -965,7 +1004,7 @@
     </section>
 
     <!-- REJESTRACJA -->
-    <section id="rejestracja" class="py-24 bg-slate-900 text-white relative overflow-hidden">
+    <section id="rejestracja" class="hidden py-24 bg-slate-900 text-white relative overflow-hidden">
         <div class="absolute inset-0 cyber-grid-overlay pointer-events-none opacity-60"></div>
         <div class="container mx-auto px-6 relative z-10">
             <div class="max-w-4xl mx-auto bg-gradient-to-br from-slate-800/95 to-slate-900/95 backdrop-blur-md rounded-[2.5rem] p-8 sm:p-12 md:p-16 border border-slate-700 shadow-2xl">
